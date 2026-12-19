@@ -18,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      version_name: ${{ steps.signed_apk.outputs.version_name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,6 +51,7 @@ jobs:
           echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
       - name: Assemble and verify signed release
+        id: signed_apk
         shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -71,7 +74,15 @@ jobs:
           unset ANDROID_KEYSTORE_BASE64
           bash ./gradlew --no-daemon --no-configuration-cache :app:assembleRelease
           apk=app/build/outputs/apk/release/app-release.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$apk"
+          build_tools="$ANDROID_HOME/build-tools/34.0.0"
+          "$build_tools/apksigner" verify --print-certs "$apk"
+          badging=$("$build_tools/aapt" dump badging "$apk")
+          version_name=$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<< "$badging")
+          if [[ -z "$version_name" || "$version_name" == *$'\n'* || "$version_name" == *$'\r'* ]]; then
+            echo '::error::Could not read versionName from the signed APK'
+            exit 1
+          fi
+          printf 'version_name=%s\n' "$version_name" >> "$GITHUB_OUTPUT"
           mkdir -p dist
           cp "$apk" dist/DEMO-APP-release.apk
           (cd dist && sha256sum DEMO-APP-release.apk > DEMO-APP-release.apk.sha256)
@@ -100,16 +111,18 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
           BUILD_SHA: ${{ github.sha }}
+          VERSION_NAME: ${{ needs.build.outputs.version_name }}
           RUN_NUMBER: ${{ github.run_number }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -euo pipefail
           (cd dist && sha256sum -c DEMO-APP-release.apk.sha256)
           assets=(dist/DEMO-APP-release.apk dist/DEMO-APP-release.apk.sha256)
+          title="DEMO-APP-releaseV${VERSION_NAME}"
           if [[ "$REF_TYPE" == tag ]]; then
-            gh release create "$REF_NAME" --verify-tag --generate-notes --title "$REF_NAME" -- "${assets[@]}"
+            gh release create "$REF_NAME" --verify-tag --generate-notes --title "$title" -- "${assets[@]}"
           else
             tag="auto-main-${RUN_NUMBER}-${RUN_ATTEMPT}-${BUILD_SHA:0:7}"
-            gh release create "$tag" --target "$BUILD_SHA" --title "自动构建 ${BUILD_SHA:0:7}" \
-              --notes "由 main 分支提交 ${BUILD_SHA} 自动构建并签名。" --latest -- "${assets[@]}"
+            gh release create "$tag" --target "$BUILD_SHA" --title "$title" \
+              --notes "Automatically built and signed from main commit ${BUILD_SHA}." --latest -- "${assets[@]}"
           fi
