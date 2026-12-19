@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".OtherActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/welcome_other"
+                android:textSize="18sp"
+                android:layout_marginBottom="24dp" />
+
+            <Button
+                android:id="@+id/btnHideNavBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_hide_nav_bar"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnConfigApn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_config_apn"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnHideStatusBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_hide_status_bar"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnGetSerialNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_get_serial_number"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnGetImei"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_get_imei"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnGetSimSerialNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_get_sim_serial_number"
+                android:layout_marginBottom="12dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

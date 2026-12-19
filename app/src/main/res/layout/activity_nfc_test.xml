@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        tools:context=".NFCTestActivity">
+
+    <TextView
+        android:visibility="visible"
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/welcome_nfc_test"
+        android:textSize="18sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:visibility="visible"
+        android:id="@+id/button_init_nfc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:layout_marginStart="@dimen/dp_4"
+        android:layout_marginEnd="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_12"
+        android:text="@string/button_init_nfc"
+        android:textSize="@dimen/text_16"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        app:cornerRadius="@dimen/dp_12"
+        android:textAllCaps="false"
+        app:backgroundTint="@color/purple_500"
+        app:elevation="@dimen/dp_8" />
+
+    <TextView
+        android:visibility="visible"
+        android:id="@+id/tv_ntag_message_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:layout_marginStart="@dimen/dp_4"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:text="@string/ntag_message_title" />
+
+    <EditText
+        android:visibility="visible"
+        android:id="@+id/et_ntag_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_4"
+        android:layout_marginStart="@dimen/dp_4"
+        android:layout_marginEnd="@dimen/dp_4"
+        android:hint="请输入NDEF数据"
+        android:inputType="text"
+        android:maxLines="1"
+        android:text="https://www.baidu.com"
+        android:textSize="@dimen/text_16" />
+
+    <com.google.android.material.button.MaterialButton
+        android:visibility="visible"
+        android:id="@+id/button_send_nfc_msg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:layout_marginStart="@dimen/dp_4"
+        android:layout_marginEnd="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_12"
+        android:text="@string/button_send_nfc_msg"
+        android:textSize="@dimen/text_16"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        app:cornerRadius="@dimen/dp_12"
+        android:textAllCaps="false"
+        app:backgroundTint="@color/purple_500"
+        app:elevation="@dimen/dp_8" />
+
+    <com.google.android.material.button.MaterialButton
+        android:visibility="gone"
+        android:id="@+id/button_read_ndef"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:layout_marginStart="@dimen/dp_4"
+        android:layout_marginEnd="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_12"
+        android:text="@string/button_read_ndef"
+        android:textSize="@dimen/text_16"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        android:textAllCaps="false"
+        app:cornerRadius="@dimen/dp_12"
+        app:backgroundTint="@color/purple_500"
+        app:elevation="@dimen/dp_8" />
+
+    <com.google.android.material.button.MaterialButton
+        android:visibility="visible"
+        android:id="@+id/button_close_nfc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:layout_marginStart="@dimen/dp_4"
+        android:layout_marginEnd="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_12"
+        android:text="@string/button_close_nfc"
+        android:textSize="@dimen/text_16"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        android:textAllCaps="false"
+        app:cornerRadius="@dimen/dp_12"
+        app:backgroundTint="@color/purple_500"
+        app:elevation="@dimen/dp_8" />
+
+    <TextView
+        android:visibility="visible"
+        android:id="@+id/tv_nfc_callback_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_10"
+        android:textSize="14sp"
+        android:textColor="#FF018786"
+        android:text="NFC模拟卡回调: --" />
+
+    </LinearLayout>
+</ScrollView>

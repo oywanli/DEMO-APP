@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        tools:context=".CATestActivity">
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/welcome_ca_test"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/et_ca_cert_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="请输入设备证书数据(hex)，为空则使用默认证书"
+            android:inputType="text"
+            android:maxLines="3"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_get_device_cert_signature"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="@string/button_get_device_cert_signature"
+            android:textSize="@dimen/text_16"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:textAllCaps="false"
+            app:cornerRadius="@dimen/dp_12"
+            app:backgroundTint="@color/purple_500"
+            app:elevation="@dimen/dp_8" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_save_device_cert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="@string/button_save_device_cert"
+            android:textSize="@dimen/text_16"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:textAllCaps="false"
+            app:cornerRadius="@dimen/dp_12"
+            app:backgroundTint="@color/purple_500"
+            app:elevation="@dimen/dp_8" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_verify_signature"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="@string/button_verify_signature"
+            android:textSize="@dimen/text_16"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:textAllCaps="false"
+            app:cornerRadius="@dimen/dp_12"
+            app:backgroundTint="@color/purple_500"
+            app:elevation="@dimen/dp_8" />
+
+        <TextView
+            android:id="@+id/tv_ca_callback_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_10"
+            android:textSize="14sp"
+            android:textColor="#FF018786"
+            android:text="设备证书回调: --" />
+
+    </LinearLayout>
+</ScrollView>

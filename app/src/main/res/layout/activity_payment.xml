@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".PaymentActivity">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/welcome_payment"
+        android:textSize="18sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_trade"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_16"
+        android:layout_marginStart="@dimen/dp_4"
+        android:layout_marginEnd="@dimen/dp_4"
+        android:paddingTop="@dimen/dp_12"
+        android:paddingBottom="@dimen/dp_12"
+        android:text="@string/button_text"
+        android:textSize="@dimen/text_16"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        app:cornerRadius="@dimen/dp_12"
+        app:backgroundTint="@color/purple_500"
+        app:icon="@android:drawable/ic_menu_send"
+        app:iconGravity="textStart"
+        app:iconPadding="@dimen/dp_8"
+        app:elevation="@dimen/dp_8" />
+
+    <TextView
+        android:id="@+id/tv_trade_to_search_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_10"
+        android:textSize="16sp"
+        android:text="开始交易到寻卡耗时: --" />
+
+    <TextView
+        android:id="@+id/tv_search_to_nfc_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_10"
+        android:textSize="16sp"
+        android:text="寻卡到NFC交易完成耗时: --" />
+
+    <TextView
+        android:id="@+id/tv_nfc_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_10"
+        android:textSize="16sp"
+        android:text="NFC 交易时间: --" />
+
+    <TextView
+        android:id="@+id/tv_icc_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_10"
+        android:textSize="16sp"
+        android:text="ICC 交易时间: --" />
+
+    <TextView
+        android:id="@+id/tv_trade_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_10"
+        android:textSize="16sp"
+        android:textColor="#FF6200EE"
+        android:text="交易状态: 等待中" />
+
+    <TextView
+        android:id="@+id/tv_trade_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dp_10"
+        android:textSize="14sp"
+        android:textColor="#FF03DAC5"
+        android:text="交易结果: --" />
+
+</LinearLayout>

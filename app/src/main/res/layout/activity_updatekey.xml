@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        tools:context=".UpdatekeyActivity">
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/welcome_update_key"
+            android:textSize="18sp" />
+
+        <!-- setTMK -->
+        <EditText
+            android:id="@+id/et_tmk_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="TMK 主密钥(hex)"
+            android:inputType="text"
+            android:maxLines="2"
+            android:text="1234567890ABCDEF1234567890ABCDEF"
+            android:textSize="@dimen/text_16" />
+
+        <EditText
+            android:id="@+id/et_tmk_check_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="TMK checkValue(hex)"
+            android:inputType="text"
+            android:maxLines="1"
+            android:text="1A2B3C4D"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_set_tmk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="@string/button_set_tmk"
+            android:textSize="@dimen/text_16"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:textAllCaps="false"
+            app:cornerRadius="@dimen/dp_12"
+            app:backgroundTint="@color/purple_500"
+            app:elevation="@dimen/dp_8" />
+
+        <!-- SetWork -->
+        <EditText
+            android:id="@+id/et_work_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="工作密钥 TPK(hex)"
+            android:inputType="text"
+            android:maxLines="2"
+            android:text="1234567890ABCDEF1234567890ABCDEF"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_set_work_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="@string/button_set_work_key"
+            android:textSize="@dimen/text_16"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:textAllCaps="false"
+            app:cornerRadius="@dimen/dp_12"
+            app:backgroundTint="@color/purple_500"
+            app:elevation="@dimen/dp_8" />
+
+        <!-- updateIpek -->
+        <EditText
+            android:id="@+id/et_ipek_key_index"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="IPEK keyIndex"
+            android:inputType="text"
+            android:maxLines="1"
+            android:text="00"
+            android:textSize="@dimen/text_16" />
+
+        <EditText
+            android:id="@+id/et_ipek_ksn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="IPEK KSN"
+            android:inputType="text"
+            android:maxLines="1"
+            android:text="90202503051409E00001"
+            android:textSize="@dimen/text_16" />
+
+        <EditText
+            android:id="@+id/et_ipek_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="IPEK 密文(hex)"
+            android:inputType="text"
+            android:maxLines="2"
+            android:text="6A9B8E603209C28C6D36F902C425D864"
+            android:textSize="@dimen/text_16" />
+
+        <EditText
+            android:id="@+id/et_ipek_kcv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="IPEK KCV(hex)"
+            android:inputType="text"
+            android:maxLines="1"
+            android:text="B82CE83C6FE432D4"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_update_ipek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="@string/button_update_ipek"
+            android:textSize="@dimen/text_16"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:textAllCaps="false"
+            app:cornerRadius="@dimen/dp_12"
+            app:backgroundTint="@color/purple_500"
+            app:elevation="@dimen/dp_8" />
+
+        <!-- updateMasterKey -->
+        <EditText
+            android:id="@+id/et_umk_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="updateMasterKey TMK(hex)"
+            android:inputType="text"
+            android:maxLines="2"
+            android:text="0123456789ABCDEFFEDCBA9876543210"
+            android:textSize="@dimen/text_16" />
+
+        <EditText
+            android:id="@+id/et_umk_check_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="updateMasterKey checkValue(hex)"
+            android:inputType="text"
+            android:maxLines="1"
+            android:text="FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+            android:textSize="@dimen/text_16" />
+
+        <EditText
+            android:id="@+id/et_umk_key_index"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="updateMasterKey keyIndex"
+            android:inputType="number"
+            android:maxLines="1"
+            android:text="0"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_update_master_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="@string/button_update_master_key"
+            android:textSize="@dimen/text_16"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:textAllCaps="false"
+            app:cornerRadius="@dimen/dp_12"
+            app:backgroundTint="@color/purple_500"
+            app:elevation="@dimen/dp_8" />
+
+        <!-- updateWorkKey -->
+        <EditText
+            android:id="@+id/et_uwk_master_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="updateWorkKey masterKey(hex)"
+            android:inputType="text"
+            android:maxLines="2"
+            android:text="0123456789ABCDEFFEDCBA9876543210"
+            android:textSize="@dimen/text_16" />
+
+        <EditText
+            android:id="@+id/et_uwk_work_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="updateWorkKey workKey 明文(hex)"
+            android:inputType="text"
+            android:maxLines="2"
+            android:text="0123456789ABCDEFFEDCBA9876543210"
+            android:textSize="@dimen/text_16" />
+
+        <EditText
+            android:id="@+id/et_uwk_mac_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_8"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:hint="updateWorkKey macKey 明文(hex)"
+            android:inputType="text"
+            android:maxLines="2"
+            android:text="0123456789ABCDEFFEDCBA9876543210"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_update_work_key"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_16"
+            android:layout_marginStart="@dimen/dp_4"
+            android:layout_marginEnd="@dimen/dp_4"
+            android:paddingTop="@dimen/dp_12"
+            android:paddingBottom="@dimen/dp_12"
+            android:text="@string/button_update_work_key"
+            android:textSize="@dimen/text_16"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:textAllCaps="false"
+            app:cornerRadius="@dimen/dp_12"
+            app:backgroundTint="@color/purple_500"
+            app:elevation="@dimen/dp_8" />
+
+        <TextView
+            android:id="@+id/tv_updatekey_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_10"
+            android:textSize="14sp"
+            android:textColor="#FF018786"
+            android:text="密钥更新回调: --" />
+
+    </LinearLayout>
+</ScrollView>

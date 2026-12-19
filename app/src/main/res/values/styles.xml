@@ -1,0 +1,3 @@
+<resources>
+    <style name="TextAppearance.AppCompat.SearchResult.Title" parent="TextAppearance.AppCompat.Title" />
+</resources>
