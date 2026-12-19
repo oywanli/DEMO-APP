@@ -35,4 +35,19 @@
     <string name="button_get_device_cert_signature">获取设备证书和签名</string>
     <string name="button_save_device_cert">保存设备证书</string>
     <string name="button_verify_signature">验签(verify signature)</string>
+    <string name="pos_info_title">POS 设备信息</string>
+    <string name="pos_info_get_id">获取 POS ID</string>
+    <string name="pos_info_get_device">获取 POS 信息</string>
+    <string name="pos_info_get_key_kcv">获取密钥校验值（KCV）</string>
+    <string name="pos_info_get_update_check">获取更新校验值</string>
+    <string name="pos_info_ready">请选择要查询的信息。</string>
+    <string name="pos_info_waiting">正在查询：%1$s…</string>
+    <string name="pos_info_result">%1$s\n\n%2$s</string>
+    <string name="pos_info_field">%1$s：%2$s</string>
+    <string name="pos_info_empty">设备未返回数据。</string>
+    <string name="pos_info_timeout">未收到设备响应，请确认设备已连接且固件支持此查询后重试。</string>
+    <string name="pos_info_disconnected">未连接到 POS 设备。</string>
+    <string name="pos_info_unavailable">无法初始化 POS 服务。</string>
+    <string name="pos_info_request_failed">无法发送查询，请重试。</string>
+    <string name="pos_info_sdk_error">查询失败：%1$s</string>
 </resources>
