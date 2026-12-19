@@ -66,6 +66,11 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        findViewById(R.id.btnJumpToPosInfo).setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, PosInfoActivity.class));
+            overridePendingTransition(R.anim.slide_up, R.anim.hold);
+        });
+
         Button btnJumpToUpdateKey = findViewById(R.id.btnJumpToUpdateKey);
         btnJumpToUpdateKey.setOnClickListener(new View.OnClickListener() {
             @Override

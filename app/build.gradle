@@ -2,15 +2,21 @@ plugins {
     id 'com.android.application'
 }
 
+def localSigning = new Properties()
+def localSigningFile = rootProject.file('keystore.properties')
+if (localSigningFile.isFile()) {
+    localSigningFile.withInputStream { localSigning.load(it) }
+}
+
 def releaseSigning = [
-    storeFile: providers.environmentVariable('ANDROID_KEYSTORE_PATH').orNull,
-    storePassword: providers.environmentVariable('ANDROID_KEYSTORE_PASSWORD').orNull,
-    keyAlias: providers.environmentVariable('ANDROID_KEY_ALIAS').orNull,
-    keyPassword: providers.environmentVariable('ANDROID_KEY_PASSWORD').orNull
+    storeFile: providers.environmentVariable('ANDROID_KEYSTORE_PATH').orElse(providers.provider { localSigning.getProperty('storeFile') }).orNull,
+    storePassword: providers.environmentVariable('ANDROID_KEYSTORE_PASSWORD').orElse(providers.provider { localSigning.getProperty('storePassword') }).orNull,
+    keyAlias: providers.environmentVariable('ANDROID_KEY_ALIAS').orElse(providers.provider { localSigning.getProperty('keyAlias') }).orNull,
+    keyPassword: providers.environmentVariable('ANDROID_KEY_PASSWORD').orElse(providers.provider { localSigning.getProperty('keyPassword') }).orNull
 ]
 def hasReleaseSigning = releaseSigning.values().every { it?.trim() }
 if (releaseSigning.values().any { it != null } && !hasReleaseSigning) {
-    throw new GradleException('Set all four ANDROID_* signing environment variables, or leave them all unset.')
+    throw new GradleException('Provide all four signing settings in ANDROID_* environment variables or local keystore.properties.')
 }
 
 android {
@@ -21,8 +27,8 @@ android {
         applicationId 'com.example.demoapp'
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName '3.0'
+        versionCode 4
+        versionName '4.0'
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
@@ -43,6 +49,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
         release {
             if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
