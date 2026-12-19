@@ -111,5 +111,5 @@ jobs:
           else
             tag="auto-main-${RUN_NUMBER}-${RUN_ATTEMPT}-${BUILD_SHA:0:7}"
             gh release create "$tag" --target "$BUILD_SHA" --title "自动构建 ${BUILD_SHA:0:7}" \
-              --notes "由 main 分支提交 ${BUILD_SHA} 自动构建并签名。" --latest=false -- "${assets[@]}"
+              --notes "由 main 分支提交 ${BUILD_SHA} 自动构建并签名。" --latest -- "${assets[@]}"
           fi
